@@ -1,0 +1,51 @@
+{
+  "name": "browser-agent",
+  "version": "1.0.0",
+  "description": "浏览器AI助手 - 基于DeepSeek的自动化浏览器操作工具",
+  "main": "main.js",
+  "scripts": {
+    "start": "set ELECTRON_CACHE=%cd%\\.electron-cache && set PLAYWRIGHT_BROWSERS_PATH=%cd%\\.playwright-browsers && electron .",
+    "build": "electron-builder --win --x64",
+    "postinstall": "electron-builder install-app-deps"
+  },
+  "author": "Your Name",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "ws": "^8.14.2",
+    "playwright": "^1.40.0",
+    "openai": "^4.20.0",
+    "uuid": "^9.0.0"
+  },
+  "devDependencies": {
+    "electron": "^27.0.0",
+    "electron-builder": "^24.6.4"
+  },
+  "build": {
+    "appId": "com.browseragent.app",
+    "productName": "BrowserAgent",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "server/**/*",
+      "public/**/*",
+      "data/**/*"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "public/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "installerIcon": "public/icon.ico",
+      "uninstallerIcon": "public/icon.ico",
+      "installerHeaderIcon": "public/icon.ico",
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "BrowserAgent"
+    }
+  }
+}

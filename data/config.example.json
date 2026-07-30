@@ -1,0 +1,5 @@
+{
+  "apiKey": "your-deepseek-api-key-here",
+  "chromePath": "",
+  "model": "deepseek-chat"
+}
